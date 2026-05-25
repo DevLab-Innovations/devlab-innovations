@@ -18,14 +18,13 @@
     </a>
 
     <nav class="nav__links" aria-label="Primary navigation">
-      <a href="/"    class="nav__link">Home</a>
-      <a href="/features" class="nav__link">Features</a>
-      <a href="/pricing"  class="nav__link">Pricing</a>
+      <a href="/"         class="nav__link">Home</a>
+      <a href="/products" class="nav__link">Products</a>
       <a href="/about"    class="nav__link">About</a>
     </nav>
 
-    <a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener" class="btn btn-primary nav__cta">
-      &#8599; Download Free
+    <a href="/products" class="btn btn-primary nav__cta">
+      Explore Products
     </a>
 
     <button id="hamburger" class="nav__hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
@@ -34,11 +33,10 @@
   </div>
 
   <nav id="mobile-nav" class="nav__mobile" aria-label="Mobile navigation">
-    <a href="/"    class="nav__link">Home</a>
-    <a href="/features" class="nav__link">Features</a>
-    <a href="/pricing"  class="nav__link">Pricing</a>
+    <a href="/"         class="nav__link">Home</a>
+    <a href="/products" class="nav__link">Products</a>
     <a href="/about"    class="nav__link">About</a>
-    <a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener" class="btn btn-primary">Download Free</a>
+    <a href="/products" class="btn btn-primary">Explore Products</a>
   </nav>
 </header>
 
@@ -134,50 +132,47 @@
     </div>
   </section>
 
-  <!-- ── The App ── -->
+  <!-- ── Products ── -->
   <section class="section section--alt">
     <div class="container">
       <div class="text-center">
-        <div class="eyebrow">Our Product</div>
-        <h2 class="section-title">Summa Ledger</h2>
-        <p class="section-subtitle">The expense tracker built for everyone — from freelancers and side hustlers to anyone who wants to take control of their spending.</p>
+        <div class="eyebrow">Our Products</div>
+        <h2 class="section-title">What we build</h2>
+        <p class="section-subtitle">Privacy-first tools for real problems — starting with personal finance and expanding into systematic trading.</p>
       </div>
 
-      <div class="features-full" style="max-width: 900px; margin: 0 auto;" role="list">
-        <div class="feature-item" role="listitem">
-          <div class="feature-item__icon" aria-hidden="true">&#128203;</div>
-          <div class="feature-item__body">
-            <h3>Expense &amp; Mileage Tracking</h3>
-            <p>Log expenses and business trips with the detail required for accurate tax filings — without the friction that makes most people give up.</p>
+      <div class="diff-grid" role="list" style="margin-top:48px;">
+
+        <div class="diff-card diff-card--primary" role="listitem">
+          <div class="diff-card__icon" aria-hidden="true">&#128203;</div>
+          <h3>Summa Ledger</h3>
+          <p>A local-first iOS expense tracker for freelancers, side hustlers, and everyday budgeters. On-device AI, mileage tracking, voice commands, and zero accounts required. Available now on the App Store.</p>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:.85rem; padding:8px 18px;">&#8599; Download Free</a>
+            <a href="/features" class="btn btn-secondary" style="font-size:.85rem; padding:8px 18px; background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.3); color:#fff;">Features</a>
+            <a href="/pricing"  class="btn btn-secondary" style="font-size:.85rem; padding:8px 18px; background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.3); color:#fff;">Pricing</a>
+          </div>
+          <div style="margin-top:16px;">
+            <span style="font-size:.75rem; background:rgba(255,255,255,.15); padding:3px 12px; border-radius:999px; font-weight:600; letter-spacing:.04em;">iOS 16+ &middot; Available Now</span>
           </div>
         </div>
-        <div class="feature-item" role="listitem">
-          <div class="feature-item__icon" aria-hidden="true">&#128202;</div>
-          <div class="feature-item__body">
-            <h3>Reports &amp; Tax Exports</h3>
-            <p>Generate reports formatted for Schedule C, export mileage logs, and share your books with your accountant — all from your iPhone.</p>
+
+        <div class="diff-card diff-card--dark" role="listitem">
+          <div class="diff-card__icon" aria-hidden="true">&#128200;</div>
+          <h3>aTradr <span style="font-size:.75rem; opacity:.65; font-weight:500;">(Coming Soon)</span></h3>
+          <p>An algorithmic auto-trading web platform for systematic traders. Build, backtest, and deploy automated strategies with full transparency and control. Privacy-first, no black boxes, no data sharing.</p>
+          <div style="margin-top:20px;">
+            <a href="/products#atradr" class="btn btn-secondary" style="font-size:.85rem; padding:8px 18px; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff;">Learn More</a>
+          </div>
+          <div style="margin-top:16px;">
+            <span style="font-size:.75rem; background:rgba(255,255,255,.12); padding:3px 12px; border-radius:999px; font-weight:600; letter-spacing:.04em;">Web App &middot; In Development</span>
           </div>
         </div>
-        <div class="feature-item" role="listitem">
-          <div class="feature-item__icon" aria-hidden="true">&#128275;</div>
-          <div class="feature-item__body">
-            <h3>No Account Required</h3>
-            <p>Open the app and start tracking. There's no sign-up flow, no email verification, and no personal data collection required to use any feature.</p>
-          </div>
-        </div>
-        <div class="feature-item" role="listitem">
-          <div class="feature-item__icon" aria-hidden="true">&#9729;</div>
-          <div class="feature-item__body">
-            <h3>iCloud Backup &amp; Sharing</h3>
-            <p>Optionally back up to your personal iCloud account. Share a read-only view with your accountant — entirely within Apple's privacy ecosystem.</p>
-          </div>
-        </div>
+
       </div>
 
-      <div style="text-align:center; margin-top: 40px;">
-        <a href="/features" class="btn btn-secondary btn-lg">See All Features</a>
-        &nbsp;&nbsp;
-        <a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener" class="btn btn-primary btn-lg">&#8599; Download Free</a>
+      <div style="text-align:center; margin-top:36px;">
+        <a href="/products" class="btn btn-secondary btn-lg">View All Products</a>
       </div>
     </div>
   </section>
@@ -212,11 +207,11 @@
       </div>
 
       <div class="footer__col">
-        <h4>Product</h4>
+        <h4>Products</h4>
         <ul>
-          <li><a href="/features">Features</a></li>
-          <li><a href="/pricing">Pricing</a></li>
-          <li><a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener">Download</a></li>
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/features">Summa Ledger</a></li>
+          <li><a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener">Download iOS App</a></li>
         </ul>
       </div>
 
@@ -231,7 +226,6 @@
 
     <div class="footer__bottom">
       <span>&copy; 2025 DevLab Innovations. All rights reserved.</span>
-      <span>Summa Ledger v0.5.1 &mdash; Available on the App Store</span>
     </div>
   </div>
 </footer>

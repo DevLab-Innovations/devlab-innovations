@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — DevLab Innovations</title>
+  <meta name="description" content="Explore DevLab Innovations' products — Summa Ledger, a privacy-first iOS expense tracker, and aTradr, an algorithmic trading platform coming soon." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .product-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .product-section__content { }
+
+    .product-section__meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .product-badge {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .product-badge--live {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .product-badge--soon {
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .product-badge--web {
+      background: var(--secondary-bg);
+      color: var(--secondary-dark);
+    }
+
+    .product-badge--ios {
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
+
+    .product-section__title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .product-section__desc {
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .product-section__actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .product-section__features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-section__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .9rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .product-section__feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .product-section__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .product-spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .product-spec-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--primary-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .product-spec-card__icon--orange { background: var(--secondary-bg); }
+    .product-spec-card__icon--teal   { background: #CCFBF1; }
+
+    .product-spec-card__body h4 {
+      font-size: .9375rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .product-spec-card__body p {
+      font-size: .875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .coming-soon-visual {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+      border-radius: var(--radius-xl, 20px);
+      padding: 40px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .coming-soon-visual__label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    .coming-soon-visual__feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .9rem;
+      opacity: .9;
+    }
+
+    .coming-soon-visual__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.5);
+      flex-shrink: 0;
+    }
+
+    .coming-soon-visual__dot--active { background: #fff; }
+
+    @media (max-width: 768px) {
+      .product-section {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .product-section__title { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<header class="nav" role="banner">
+  <div class="nav__inner">
+    <a href="/" class="nav__brand" aria-label="DevLab Innovations home">
+      <div class="nav__brand-icon" aria-hidden="true">DL</div>
+      <span>DevLab Innovations</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary navigation">
+      <a href="/"         class="nav__link">Home</a>
+      <a href="/products" class="nav__link">Products</a>
+      <a href="/about"    class="nav__link">About</a>
+    </nav>
+
+    <a href="/products" class="btn btn-primary nav__cta">
+      Explore Products
+    </a>
+
+    <button id="hamburger" class="nav__hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="nav__mobile" aria-label="Mobile navigation">
+    <a href="/"         class="nav__link">Home</a>
+    <a href="/products" class="nav__link">Products</a>
+    <a href="/about"    class="nav__link">About</a>
+    <a href="/products" class="btn btn-primary">Explore Products</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ── Page Hero ── -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Our Products</div>
+      <h1 class="section-title">Software that works for you</h1>
+      <p class="section-subtitle" style="margin: 0 auto;">Every product DevLab ships is privacy-first, purpose-built, and designed to last — from iOS to the web.</p>
+    </div>
+  </section>
+
+  <!-- ── Summa Ledger ── -->
+  <section class="section section--alt" id="summa-ledger">
+    <div class="container">
+
+      <div class="product-section">
+
+        <div class="product-section__content">
+          <div class="product-section__meta">
+            <span class="product-badge product-badge--live">Live</span>
+            <span class="product-badge product-badge--ios">iOS App</span>
+          </div>
+          <h2 class="product-section__title">Summa Ledger</h2>
+          <p class="product-section__desc">
+            A local-first expense tracker for everyone — freelancers, side hustlers, small business owners, and everyday budgeters. Your data lives on your device, always private, always fast, always available offline. On-device AI reads receipts, understands voice commands, and answers questions about your spending — without ever connecting to a third-party server.
+          </p>
+          <div class="product-section__actions">
+            <a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              &#8599; Download Free
+            </a>
+            <a href="/features" class="btn btn-secondary btn-lg">See Features</a>
+            <a href="/pricing"  class="btn btn-secondary btn-lg">Pricing</a>
+          </div>
+          <div class="product-section__features">
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              On-device AI receipt scanning — merchant, amount, date, and category extracted automatically
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Voice and natural language commands — log and query expenses hands-free
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Mileage tracking with automatic IRS-rate deduction calculations
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              CSV and PDF exports — ready for your accountant or tax preparer
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              No account required — open the app and start tracking immediately
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Optional iCloud backup and accountant sharing — entirely within Apple's ecosystem
+            </div>
+          </div>
+        </div>
+
+        <div class="product-section__cards">
+          <div class="product-spec-card">
+            <div class="product-spec-card__icon" aria-hidden="true">&#128274;</div>
+            <div class="product-spec-card__body">
+              <h4>Local-First &amp; Private</h4>
+              <p>All data stored in an encrypted on-device SQLite database. No third-party servers. No telemetry. No account required.</p>
+            </div>
+          </div>
+          <div class="product-spec-card">
+            <div class="product-spec-card__icon product-spec-card__icon--orange" aria-hidden="true">&#10024;</div>
+            <div class="product-spec-card__body">
+              <h4>On-Device AI</h4>
+              <p>DistilBERT receipt parsing, BERT intent classification, and on-device Llama for natural language queries — zero cloud dependency.</p>
+            </div>
+          </div>
+          <div class="product-spec-card">
+            <div class="product-spec-card__icon product-spec-card__icon--teal" aria-hidden="true">&#128663;</div>
+            <div class="product-spec-card__body">
+              <h4>Mileage &amp; Tax Tools</h4>
+              <p>IRS-compliant mileage logs, Schedule C categories, and export formats built for tax season — free and premium tiers.</p>
+            </div>
+          </div>
+          <div class="product-spec-card">
+            <div class="product-spec-card__icon" aria-hidden="true">&#9729;</div>
+            <div class="product-spec-card__body">
+              <h4>iCloud Sharing</h4>
+              <p>Share a live view with your accountant or collaborate with a trusted person in real time — no extra apps, no external servers.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── aTradr ── -->
+  <section class="section" id="atradr">
+    <div class="container">
+
+      <div class="product-section">
+
+        <div class="product-section__content">
+          <div class="product-section__meta">
+            <span class="product-badge product-badge--soon">Coming Soon</span>
+            <span class="product-badge product-badge--web">Web App</span>
+          </div>
+          <h2 class="product-section__title">aTradr</h2>
+          <p class="product-section__desc">
+            An algorithmic auto-trading web platform built for systematic traders. Design strategies visually or in code, run backtests against historical data, and deploy automated execution — all with full transparency into what your algorithms are doing and why. Privacy-first by design: your strategies, your signals, your data.
+          </p>
+          <div class="product-section__actions">
+            <a href="mailto:info@devlabinnovations.com" class="btn btn-primary btn-lg">
+              &#9993; Get Early Access
+            </a>
+          </div>
+          <div class="product-section__features">
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Strategy builder — design and test automated trading rules without black boxes
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Backtesting engine — validate strategies against historical market data before going live
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Automated execution — deploy strategies with configurable risk controls and position sizing
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Full transparency — every trade logged, every signal traceable, no opaque AI decisions
+            </div>
+            <div class="product-section__feature">
+              <div class="product-section__feature-dot"></div>
+              Privacy-first — your strategies and trading data are never used to train models or shared
+            </div>
+          </div>
+        </div>
+
+        <div class="coming-soon-visual" aria-hidden="true">
+          <div class="coming-soon-visual__label">In Development</div>
+          <div style="font-size:1.4rem; font-weight:800; letter-spacing:-.02em; margin: 4px 0 8px;">aTradr</div>
+          <div style="font-size:.875rem; opacity:.8; line-height:1.6; margin-bottom:12px;">Algorithmic trading, built with the same privacy and craftsmanship principles as everything else DevLab ships.</div>
+          <div style="height:1px; background:rgba(255,255,255,.2); margin: 4px 0 16px;"></div>
+          <div class="coming-soon-visual__feature">
+            <div class="coming-soon-visual__dot coming-soon-visual__dot--active"></div>
+            Strategy Builder
+          </div>
+          <div class="coming-soon-visual__feature">
+            <div class="coming-soon-visual__dot coming-soon-visual__dot--active"></div>
+            Backtesting Engine
+          </div>
+          <div class="coming-soon-visual__feature">
+            <div class="coming-soon-visual__dot"></div>
+            Live Execution
+          </div>
+          <div class="coming-soon-visual__feature">
+            <div class="coming-soon-visual__dot"></div>
+            Risk Controls
+          </div>
+          <div class="coming-soon-visual__feature">
+            <div class="coming-soon-visual__dot"></div>
+            Portfolio Dashboard
+          </div>
+          <div style="margin-top:8px; font-size:.75rem; opacity:.55;">More details coming — email us to follow along.</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="cta-banner__title">Questions? Interested in aTradr?</h2>
+        <p class="cta-banner__sub">Reach out directly — we read everything and reply to as much as we can.</p>
+        <div class="cta-banner__actions">
+          <a href="mailto:info@devlabinnovations.com" class="btn btn-lg" style="background:#fff; color:var(--primary); font-weight:700;">
+            &#9993; info@devlabinnovations.com
+          </a>
+          <a href="/about" class="btn btn-lg" style="background:transparent; color:#fff; border:2px solid rgba(255,255,255,.5); font-weight:600;">
+            About DevLab
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">
+          <div class="footer__brand-icon" aria-hidden="true">DL</div>
+          <span class="footer__brand-name">DevLab Innovations</span>
+        </div>
+        <p class="footer__desc">Building software that respects your privacy and keeps you in control of your data.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/features">Summa Ledger</a></li>
+          <li><a href="https://apps.apple.com/app/summa-ledger" target="_blank" rel="noopener">Download iOS App</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="mailto:info@devlabinnovations.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; 2025 DevLab Innovations. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
